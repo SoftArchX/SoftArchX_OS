@@ -34,6 +34,38 @@ Dosya içerikleri RAM'de ortak bir havuzda tutulur. Her dosya bu havuzdan ihtiya
 | `SIFIRLA` | Cihazı fabrika ayarlarına döndürür, EEPROM'u temizler |
 | `YARDIM` | Tüm komutları listeler |
 
+
+### Bağlantı Şeması
+
+Gerekli malzemeler: Arduino Uno, 16x2 LCD ekran, 10kΩ potansiyometre (kontrast için), breadboard ve jumper kablolar.
+
+#### LCD → Arduino Uno
+
+| LCD Pin | Pin Adı | Arduino Bağlantısı |
+|---|---|---|
+| 1 | VSS (GND) | GND |
+| 2 | VDD (5V) | 5V |
+| 3 | V0 (Kontrast) | Potansiyometre orta bacağı |
+| 4 | RS | **Pin 7** |
+| 5 | RW | GND |
+| 6 | EN | **Pin 6** |
+| 7–10 | D0–D3 | Bağlanmaz (4-bit mod) |
+| 11 | D4 | **Pin 5** |
+| 12 | D5 | **Pin 4** |
+| 13 | D6 | **Pin 3** |
+| 14 | D7 | **Pin 2** |
+| 15 | LED+ (Arka ışık) | 5V (220Ω direnç üzerinden) |
+| 16 | LED− (Arka ışık) | GND |
+
+#### Potansiyometre Bağlantısı
+
+Potansiyometrenin sol bacağı GND'ye, sağ bacağı 5V'a, orta bacağı (wiper) LCD'nin 3. pinine (V0/Kontrast) bağlanır. Potansiyometreyi çevirerek ekrandaki karakterlerin kontrastını ayarlayabilirsiniz.
+
+> ⚠️ **Önemli Uyarı — Potansiyometre zorunludur!**
+> Bu projede kullanılan LCD düz paralel bağlantılıdır ve kontrast voltajını (pin 3) dışarıdan almak **zorundadır**. Potansiyometre bağlanmazsa ekran ya tamamen beyaz (tüm kareler dolu) ya da tamamen boş görünür, hiçbir şey okunamaz. Bu durumda kodu değil potansiyometre bağlantısını kontrol edin.
+
+> **Not:** LCD'nin RW pini GND'ye bağlanarak sadece yazma modu aktif edilir; bu pin 5V'a bağlanırsa LCD'den veri okunabilir ancak bu projede gerekli değildir.
+
 ### Teknik Özellikler
 
 - **Platform:** Arduino Uno (ATmega328P)
@@ -84,6 +116,38 @@ File contents are stored in a shared pool in RAM. Each file takes only as much s
 | `AYARLAR -KaliciDosyaSaklama /off` | Disables EEPROM persistent storage |
 | `SIFIRLA` | Factory reset — clears RAM and EEPROM |
 | `YARDIM` | Lists all available commands |
+
+
+### Wiring Diagram
+
+Required components: Arduino Uno, 16x2 LCD display, 10kΩ potentiometer (for contrast), breadboard, and jumper wires.
+
+#### LCD → Arduino Uno
+
+| LCD Pin | Pin Name | Arduino Connection |
+|---|---|---|
+| 1 | VSS (GND) | GND |
+| 2 | VDD (5V) | 5V |
+| 3 | V0 (Contrast) | Potentiometer wiper |
+| 4 | RS | **Pin 7** |
+| 5 | RW | GND |
+| 6 | EN | **Pin 6** |
+| 7–10 | D0–D3 | Not connected (4-bit mode) |
+| 11 | D4 | **Pin 5** |
+| 12 | D5 | **Pin 4** |
+| 13 | D6 | **Pin 3** |
+| 14 | D7 | **Pin 2** |
+| 15 | LED+ (Backlight) | 5V (via 220Ω resistor) |
+| 16 | LED− (Backlight) | GND |
+
+#### Potentiometer Wiring
+
+Connect the left leg to GND, the right leg to 5V, and the middle leg (wiper) to LCD pin 3 (V0/Contrast). Turning the potentiometer adjusts the contrast of the characters on screen.
+
+> ⚠️ **Important Warning — The potentiometer is required!**
+> This project uses a plain parallel-wired LCD which **must** receive its contrast voltage (pin 3) from an external source. If the potentiometer is not connected, the screen will appear either completely white (all blocks filled) or completely blank and unreadable. If this happens, check the potentiometer connection rather than the code.
+
+> **Note:** The LCD's RW pin is connected to GND to enable write-only mode. Connecting it to 5V would allow reading from the LCD, but this is not needed in this project.
 
 ### Technical Specifications
 
