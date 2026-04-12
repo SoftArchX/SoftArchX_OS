@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoftArchX OS 2.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#070709;--bg2:#0e0e12;--bg3:#16161c;--bg4:#1e1e26;
+  --border:#1f1f28;--border2:#2a2a38;--border3:#363648;
+  --text:#eeeef2;--muted:#7878a0;--dim:#4a4a68;
+  --green:#1db87e;--green3:#0a4035;
+  --purple:#8b7fff;--purple3:#2a1f6e;
+  --amber:#f0a030;--amber3:#3d2700;
+  --red:#f05050;--red3:#3d1010;
+  --mono:'Space Mono',monospace;--sans:'DM Sans',sans-serif;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border3);border-radius:2px;}
+.orb{position:fixed;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0;opacity:0.10;}
+.orb1{width:700px;height:700px;background:var(--green);top:-300px;left:-250px;}
+.orb2{width:600px;height:600px;background:var(--purple);bottom:-250px;right:-250px;}
+nav{position:sticky;top:0;z-index:200;background:rgba(7,7,9,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2.5rem;height:60px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--green);letter-spacing:0.06em;display:flex;align-items:center;gap:10px;}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 2.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.25;}}
+.nav-links{display:flex;align-items:center;gap:0.2rem;list-style:none;}
+.nav-links a{font-size:13px;color:var(--muted);padding:5px 11px;border-radius:6px;transition:all 0.2s;text-decoration:none;}
+.nav-links a:hover{color:var(--text);background:var(--bg3);}
+.nav-right{display:flex;align-items:center;gap:0.75rem;}
+.lang-btn{font-family:var(--mono);font-size:11px;font-weight:700;padding:5px 13px;border-radius:6px;cursor:pointer;border:1px solid var(--border3);background:var(--bg3);color:var(--muted);transition:all 0.2s;letter-spacing:0.05em;}
+.lang-btn:hover{border-color:var(--green);color:var(--green);background:rgba(29,184,126,0.07);}
+.dl-btn-nav{font-family:var(--mono);font-size:11px;font-weight:700;padding:5px 13px;border-radius:6px;cursor:pointer;border:1px solid rgba(29,184,126,0.4);background:rgba(29,184,126,0.08);color:var(--green);transition:all 0.2s;letter-spacing:0.05em;text-decoration:none;}
+.dl-btn-nav:hover{background:rgba(29,184,126,0.15);border-color:var(--green);}
+
+.hero{position:relative;z-index:1;padding:8rem 2rem 5rem;max-width:900px;margin:0 auto;text-align:center;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:5px 16px;border-radius:100px;border:1px solid rgba(29,184,126,0.25);background:rgba(29,184,126,0.05);color:var(--green);margin-bottom:2rem;}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2.4s ease-in-out infinite;}
+h1.title{font-family:var(--mono);font-size:clamp(38px,8vw,84px);font-weight:700;line-height:1.0;letter-spacing:-0.03em;margin-bottom:1.5rem;}
+h1.title .t1{display:block;color:var(--text);}
+h1.title .t2{display:block;color:var(--green);}
+.hero-sub{font-size:17px;color:var(--muted);max-width:520px;margin:0 auto 2.5rem;line-height:1.85;font-weight:300;}
+.hero-sub strong{color:var(--text);font-weight:500;}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:3rem;flex-wrap:wrap;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:0.04em;
+  padding:11px 24px;border-radius:8px;text-decoration:none;
+  background:var(--green);color:#071a12;
+  border:1px solid var(--green);transition:all 0.2s;
+}
+.btn-primary:hover{background:#22d490;border-color:#22d490;}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:0.04em;
+  padding:11px 24px;border-radius:8px;text-decoration:none;
+  background:transparent;color:var(--muted);
+  border:1px solid var(--border2);transition:all 0.2s;
+}
+.btn-secondary:hover{color:var(--text);border-color:var(--border3);background:var(--bg3);}
+.btn-secondary svg { stroke: var(--muted); transition: stroke 0.2s; }
+.btn-secondary:hover svg { stroke: var(--text); }
+.btn-icon{width:16px;height:16px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border-radius:var(--r2);overflow:hidden;border:1px solid var(--border);}
+.stat{background:var(--bg2);padding:1.75rem 1rem;text-align:center;transition:background 0.3s;}
+.stat:hover{background:var(--bg3);}
+.stat-num{font-family:var(--mono);font-size:30px;font-weight:700;display:block;margin-bottom:5px;line-height:1;}
+.stat-label{font-size:12px;color:var(--muted);}
+
+.section{position:relative;z-index:1;padding:6rem 2rem;max-width:900px;margin:0 auto;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);max-width:900px;margin:0 auto;}
+.sec-eye{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--green);margin-bottom:0.75rem;display:flex;align-items:center;gap:8px;}
+.sec-eye::before{content:'';width:18px;height:1px;background:var(--green);}
+h2{font-size:clamp(22px,3vw,30px);font-weight:600;margin-bottom:0.75rem;line-height:1.2;letter-spacing:-0.02em;}
+.lead{font-size:15px;color:var(--muted);margin-bottom:0;font-weight:300;line-height:1.8;}
+
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:2rem;}
+.feat{background:var(--bg2);padding:1.75rem;transition:background 0.25s;position:relative;overflow:hidden;}
+.feat::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.35s;pointer-events:none;}
+.feat.g::after{background:radial-gradient(circle at 0% 0%,rgba(29,184,126,0.07),transparent 60%);}
+.feat.p::after{background:radial-gradient(circle at 0% 0%,rgba(139,127,255,0.07),transparent 60%);}
+.feat.a::after{background:radial-gradient(circle at 0% 0%,rgba(240,160,48,0.07),transparent 60%);}
+.feat.r::after{background:radial-gradient(circle at 0% 0%,rgba(240,80,80,0.07),transparent 60%);}
+.feat:hover{background:var(--bg3);}
+.feat:hover::after{opacity:1;}
+.ficon{width:30px;height:30px;border-radius:7px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;}
+.feat.g .ficon{background:rgba(29,184,126,0.1);}
+.feat.p .ficon{background:rgba(139,127,255,0.1);}
+.feat.a .ficon{background:rgba(240,160,48,0.1);}
+.feat.r .ficon{background:rgba(240,80,80,0.1);}
+.feat h3{font-size:14px;font-weight:500;color:var(--text);margin-bottom:0.4rem;}
+.feat p{font-size:13px;color:var(--muted);margin:0;line-height:1.65;font-weight:300;}
+
+.sram-track{height:42px;display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--border2);margin:2rem 0 1rem;}
+.sseg{height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:700;position:relative;cursor:default;}
+.sseg:hover{filter:brightness(1.2);}
+.stip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--bg4);border:1px solid var(--border2);padding:5px 10px;border-radius:6px;white-space:nowrap;font-size:11px;color:var(--text);pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:10;}
+.sseg:hover .stip{opacity:1;}
+.sleg{display:flex;flex-wrap:wrap;gap:0.75rem;}
+.sli{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);}
+.sld{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+
+.emap{margin-top:2rem;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;}
+.erow{display:grid;grid-template-columns:140px 80px 1fr;border-bottom:1px solid var(--border);transition:background 0.2s;}
+.erow:last-child{border-bottom:none;}
+.erow:not(.eh):hover{background:var(--bg3);}
+.erow>div{padding:0.8rem 1.25rem;font-size:13px;}
+.eh{background:var(--bg3);}
+.eh>div{font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.09em;color:var(--dim);padding:0.55rem 1.25rem;}
+.ea{font-family:var(--mono);color:var(--green);font-size:12px;}
+.es{font-family:var(--mono);color:var(--dim);font-size:12px;}
+.ed{color:var(--muted);}
+.erow.hi{background:rgba(29,184,126,0.035);}
+.erow.hi .ea{color:var(--green);}
+.erow.hi .ed{color:var(--text);}
+
+.cmd-filter{display:flex;gap:0.5rem;margin:1.5rem 0 1rem;flex-wrap:wrap;}
+.cfbtn{font-size:12px;padding:5px 14px;border-radius:100px;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);transition:all 0.2s;font-family:var(--sans);}
+.cfbtn:hover,.cfbtn.on{border-color:var(--green);color:var(--green);background:rgba(29,184,126,0.07);}
+.cmd-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;}
+.cmd{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:0.85rem 1.1rem;display:flex;align-items:flex-start;gap:0.875rem;transition:all 0.2s;cursor:default;}
+.cmd:hover{border-color:var(--border3);background:var(--bg3);}
+.cmd.hide{display:none;}
+.ctag{font-family:var(--mono);font-size:10px;font-weight:700;white-space:nowrap;padding:3px 7px;border-radius:4px;margin-top:2px;flex-shrink:0;}
+.ctag.f{background:rgba(29,184,126,0.1);color:var(--green);}
+.ctag.s{background:rgba(139,127,255,0.1);color:var(--purple);}
+.ctag.e{background:rgba(240,160,48,0.1);color:var(--amber);}
+.cname{font-family:var(--mono);font-size:12px;color:var(--text);font-weight:700;margin-bottom:2px;}
+.cdesc{font-size:12px;color:var(--muted);font-weight:300;}
+
+.pin-wrap{margin-top:2rem;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;}
+.prow{display:grid;grid-template-columns:70px 160px 120px 1fr;border-bottom:1px solid var(--border);transition:background 0.2s;}
+.prow:last-child{border-bottom:none;}
+.prow:not(.ph):hover{background:var(--bg3);}
+.prow>div{padding:0.8rem 1.1rem;font-size:13px;}
+.ph{background:var(--bg3);}
+.ph>div{font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.09em;color:var(--dim);padding:0.55rem 1.1rem;}
+.pn{font-family:var(--mono);color:var(--dim);}
+.pname{color:var(--muted);}
+.pconn{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green);}
+.pconn.w{color:var(--amber);}
+.pconn.na{color:var(--dim);}
+.pnote{color:var(--dim);font-size:12px;}
+.prow.sp{background:rgba(240,160,48,0.025);}
+
+.alert{border-radius:var(--r);padding:1rem 1.25rem;margin-top:1rem;}
+.alert-w{background:var(--amber3);border-left:3px solid var(--amber);}
+.alert-r{background:var(--red3);border-left:3px solid var(--red);}
+.alert strong{font-size:13px;font-weight:500;display:block;margin-bottom:0.2rem;}
+.alert-w strong{color:var(--amber);}
+.alert-r strong{color:var(--red);}
+.alert p{font-size:13px;margin:0;font-weight:300;line-height:1.6;}
+.alert-w p{color:#c09050;}
+.alert-r p{color:#c07070;}
+
+/* DOWNLOAD SECTION */
+.dl-section{
+  position:relative;z-index:1;
+  padding:5rem 2rem 6rem;max-width:900px;margin:0 auto;text-align:center;
+}
+.dl-card{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:var(--r2);padding:3rem 2rem;
+  position:relative;overflow:hidden;
+}
+.dl-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(29,184,126,0.07),transparent 60%);
+  pointer-events:none;
+}
+.dl-title{font-family:var(--mono);font-size:clamp(20px,3vw,28px);font-weight:700;margin-bottom:0.75rem;color:var(--text);}
+.dl-sub{font-size:14px;color:var(--muted);margin-bottom:2rem;font-weight:300;}
+.dl-meta{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap;}
+.dl-meta-item{font-family:var(--mono);font-size:11px;color:var(--dim);display:flex;align-items:center;gap:6px;}
+.dl-meta-dot{width:4px;height:4px;border-radius:50%;background:var(--border3);}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;}
+.foot-logo{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--green);}
+
+.fi{opacity:0;transform:translateY(20px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.fi.vis{opacity:1;transform:none;}
+
+@media(max-width:680px){
+  nav .nav-links{display:none;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .feat-grid{grid-template-columns:1fr;}
+  .cmd-grid{grid-template-columns:1fr;}
+  .prow{grid-template-columns:50px 130px 100px;}
+  .pnote{display:none;}
+  .erow{grid-template-columns:110px 70px 1fr;}
+  .hero-actions{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<nav>
+  <div class="nav-logo"><span class="nav-dot"></span>SoftArchX OS 2.0</div>
+  <ul class="nav-links">
+    <li><a href="#features" data-tr="Özellikler" data-en="Features">Özellikler</a></li>
+    <li><a href="#memory"   data-tr="Bellek"      data-en="Memory">Bellek</a></li>
+    <li><a href="#eeprom"   data-tr="EEPROM"      data-en="EEPROM">EEPROM</a></li>
+    <li><a href="#commands" data-tr="Komutlar"    data-en="Commands">Komutlar</a></li>
+    <li><a href="#wiring"   data-tr="Bağlantı"    data-en="Wiring">Bağlantı</a></li>
+    <li><a href="#download" data-tr="İndir"       data-en="Download">İndir</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#download" class="dl-btn-nav" data-tr="⬇ İndir" data-en="⬇ Download">⬇ İndir</a>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
+</nav>
+
+<div class="hero fi">
+  <div class="eyebrow">
+    <span class="eyebrow-dot"></span>
+    <span data-tr="Arduino Uno · ATmega328P · 2 KB SRAM" data-en="Arduino Uno · ATmega328P · 2 KB SRAM">Arduino Uno · ATmega328P · 2 KB SRAM</span>
+  </div>
+  <h1 class="title">
+    <span class="t1">SoftArchX</span>
+    <span class="t2">OS 2.0</span>
+  </h1>
+  <p class="hero-sub">
+    <span data-tr="2 KB SRAM'e sığdırılmış <strong>tam işlevli dosya sistemi.</strong> Kalıcı depolama, dinamik bellek yönetimi ve komut satırı arayüzü." data-en="A <strong>fully functional file system</strong> squeezed into 2 KB of SRAM. Persistent storage, dynamic memory management, and a serial command interface.">2 KB SRAM'e sığdırılmış <strong>tam işlevli dosya sistemi.</strong> Kalıcı depolama, dinamik bellek yönetimi ve komut satırı arayüzü.</span>
+  </p>
+  <div class="hero-actions">
+    <a href="#download" class="btn-primary">
+      <svg class="btn-icon" viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-tr="Kodu İndir" data-en="Download Code">Kodu İndir</span>
+    </a>
+    <a href="#features" class="btn-secondary">
+      <span data-tr="Özellikleri Gör" data-en="Explore Features">Özellikleri Gör</span>
+      <svg class="btn-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="https://github.com/SoftArchX/SoftArchX_OS" target="_blank" class="btn-secondary">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+      <span data-tr="GitHub'da İncele" data-en="View on GitHub">GitHub'da İncele</span>
+    </a>
+  </div>
+  <div class="stats-grid">
+    <div class="stat"><span class="stat-num" style="color:var(--green);">2 KB</span><span class="stat-label" data-tr="Toplam SRAM" data-en="Total SRAM">Toplam SRAM</span></div>
+    <div class="stat"><span class="stat-num" style="color:var(--purple);">875 B</span><span class="stat-label" data-tr="Global kullanım" data-en="Global usage">Global kullanım</span></div>
+    <div class="stat"><span class="stat-num" style="color:var(--amber);">600 B</span><span class="stat-label" data-tr="Dinamik havuz" data-en="Dynamic pool">Dinamik havuz</span></div>
+    <div class="stat"><span class="stat-num" style="color:var(--red);">698 B</span><span class="stat-label" data-tr="EEPROM kullanımı" data-en="EEPROM usage">EEPROM kullanımı</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section class="section fi" id="features">
+  <div class="sec-eye" data-tr="Öne çıkan özellikler" data-en="Key features">Öne çıkan özellikler</div>
+  <h2 data-tr="Neden dikkat çekici?" data-en="Why does it stand out?">Neden dikkat çekici?</h2>
+  <p class="lead" data-tr="Her özellik bilinçli bir kararın sonucu." data-en="Every feature is the result of a conscious decision.">Her özellik bilinçli bir kararın sonucu.</p>
+  <div class="feat-grid">
+    <div class="feat g">
+      <div class="ficon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="#1db87e" stroke-width="1.5"/><path d="M5 8h6M8 5v6" stroke="#1db87e" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3 data-tr="Dinamik havuz mimarisi" data-en="Dynamic pool architecture">Dinamik havuz mimarisi</h3>
+      <p data-tr="600 byte'lık ortak alan dosyalar arasında ihtiyaca göre paylaşılır. Sabit blok yok, hiçbir byte boşa harcanmaz." data-en="A 600-byte shared pool is distributed among files as needed. No fixed blocks, no wasted bytes.">600 byte'lık ortak alan dosyalar arasında ihtiyaca göre paylaşılır. Sabit blok yok, hiçbir byte boşa harcanmaz.</p>
+    </div>
+    <div class="feat p">
+      <div class="ficon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M3 8h7M3 12h5" stroke="#8b7fff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3 data-tr="String yok, saf char[]" data-en="No String, pure char[]">String yok, saf char[]</h3>
+      <p data-tr="String sınıfının heap fragmentation sorunu tüm dinamik bellek char[] ile değiştirilerek kökten çözüldü." data-en="The heap fragmentation problem caused by the String class was solved at the root by replacing all dynamic memory with char[] arrays.">String sınıfının heap fragmentation sorunu tüm dinamik bellek char[] ile değiştirilerek kökten çözüldü.</p>
+    </div>
+    <div class="feat a">
+      <div class="ficon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2v4m0 4v4M2 8h4m4 0h4" stroke="#f0a030" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3 data-tr="EEPROM aşınma koruması" data-en="EEPROM wear protection">EEPROM aşınma koruması</h3>
+      <p data-tr="EEPROM.update() ile değer değişmemişse yazım yapılmaz. 100.000 yazım ömrü korunur." data-en="With EEPROM.update(), writes only happen when the value changes. The 100,000-write lifespan is preserved.">EEPROM.update() ile değer değişmemişse yazım yapılmaz. 100.000 yazım ömrü korunur.</p>
+    </div>
+    <div class="feat r">
+      <div class="ficon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z" stroke="#f05050" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <h3 data-tr="Magic byte versiyonlama" data-en="Magic byte versioning">Magic byte versiyonlama</h3>
+      <p data-tr="Her format değişikliğinde magic byte artar (0xAB→0xAD). Eski EEPROM verisi asla yüklenmez." data-en="The magic byte increments with each format change (0xAB→0xAD). Old EEPROM data is never loaded.">Her format değişikliğinde magic byte artar (0xAB→0xAD). Eski EEPROM verisi asla yüklenmez.</p>
+    </div>
+    <div class="feat g">
+      <div class="ficon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="#1db87e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 data-tr="Havuz sıkıştırma" data-en="Pool compaction">Havuz sıkıştırma</h3>
+      <p data-tr="Dosya silinince oluşan boşluklar memmove() ile kapatılır. Havuz her zaman sıkışık tutulur." data-en="Gaps from deleted files are closed with memmove(). The pool is always kept compact.">Dosya silinince oluşan boşluklar memmove() ile kapatılır. Havuz her zaman sıkışık tutulur.</p>
+    </div>
+    <div class="feat p">
+      <div class="ficon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="6" width="12" height="8" rx="1.5" stroke="#8b7fff" stroke-width="1.5"/><path d="M5 6V4a3 3 0 016 0v2" stroke="#8b7fff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3 data-tr="F() makrosu" data-en="F() macro">F() makrosu</h3>
+      <p data-tr="Sabit metinler Flash'ta tutulur, RAM'e kopyalanmaz. Tek başına ~300 byte SRAM tasarrufu." data-en="Constant strings stay in Flash, never copied to RAM. ~300 bytes of SRAM saved on its own.">Sabit metinler Flash'ta tutulur, RAM'e kopyalanmaz. Tek başına ~300 byte SRAM tasarrufu.</p>
+    </div>
+    <div class="feat a">
+      <div class="ficon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v5l3 3" stroke="#f0a030" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="6" stroke="#f0a030" stroke-width="1.5"/></svg></div>
+      <h3 data-tr="Paylaşımlı global tampon" data-en="Shared global buffer">Paylaşımlı global tampon</h3>
+      <p data-tr="Komut başına ayrı tampon yerine tek gbuf[18] kullanılır. Stack taşmasından kaynaklanan resetler önlenir." data-en="A single gbuf[18] is shared instead of per-command buffers. Prevents resets from stack overflow.">Komut başına ayrı tampon yerine tek gbuf[18] kullanılır. Stack taşmasından kaynaklanan resetler önlenir.</p>
+    </div>
+    <div class="feat r">
+      <div class="ficon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#f05050" stroke-width="1.5"/><path d="M8 5v3" stroke="#f05050" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11" r="0.75" fill="#f05050"/></svg></div>
+      <h3 data-tr="Debug modu" data-en="Debug mode">Debug modu</h3>
+      <p data-tr="Tüm işlemler seri porta yansır, LCD köşesinde D görünür. Son 3 işlem LOG ile sorgulanabilir." data-en="All operations mirror to serial, a D appears on the LCD corner. Last 3 ops queryable with LOG.">Tüm işlemler seri porta yansır, LCD köşesinde D görünür. Son 3 işlem LOG ile sorgulanabilir.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section fi" id="memory">
+  <div class="sec-eye" data-tr="SRAM dağılımı" data-en="SRAM breakdown">SRAM dağılımı</div>
+  <h2 data-tr="2048 byte nasıl kullanılıyor?" data-en="How are 2048 bytes used?">2048 byte nasıl kullanılıyor?</h2>
+  <p class="lead" data-tr="Global değişkenler sabit adreslere yerleşir. Heap kullanımı sıfır — fragmentation riski yok." data-en="Global variables sit at fixed addresses. Zero heap usage — no fragmentation risk.">Global değişkenler sabit adreslere yerleşir. Heap kullanımı sıfır — fragmentation riski yok.</p>
+  <div class="sram-track">
+    <div class="sseg" style="width:29.3%;background:#0a4035;color:#1db87e;">600B<div class="stip" data-tr="icerikHavuzu — 600 B" data-en="icerikHavuzu — 600 B">icerikHavuzu — 600 B</div></div>
+    <div class="sseg" style="width:3.7%;background:#2a1f6e;color:#8b7fff;">75B<div class="stip" data-tr="dosyaAdlari — 75 B" data-en="dosyaAdlari — 75 B">dosyaAdlari — 75 B</div></div>
+    <div class="sseg" style="width:3.5%;background:#3d2700;color:#f0a030;">72B<div class="stip" data-tr="logKayitlari — 72 B" data-en="logKayitlari — 72 B">logKayitlari — 72 B</div></div>
+    <div class="sseg" style="width:9.8%;background:#3d1010;color:#f05050;">200B<div class="stip" data-tr="komutTampon — 200 B" data-en="komutTampon — 200 B">komutTampon — 200 B</div></div>
+    <div class="sseg" style="width:3.7%;background:#1e1e26;color:#4a4a68;">~80B<div class="stip" data-tr="Diğer — ~80 B" data-en="Other — ~80 B">Diğer — ~80 B</div></div>
+    <div class="sseg" style="width:50%;background:#0e0e12;color:#2a2a38;font-size:10px;"><span data-tr="~1173 B boş" data-en="~1173 B free">~1173 B boş</span><div class="stip" data-tr="Stack boşluğu — ~1173 B" data-en="Stack free space — ~1173 B">Stack boşluğu — ~1173 B</div></div>
+  </div>
+  <div class="sleg">
+    <div class="sli"><div class="sld" style="background:#0a4035;border:1px solid #1db87e;"></div><span data-tr="icerikHavuzu 600 B" data-en="icerikHavuzu 600 B">icerikHavuzu 600 B</span></div>
+    <div class="sli"><div class="sld" style="background:#2a1f6e;border:1px solid #8b7fff;"></div><span data-tr="dosyaAdlari 75 B" data-en="dosyaAdlari 75 B">dosyaAdlari 75 B</span></div>
+    <div class="sli"><div class="sld" style="background:#3d2700;border:1px solid #f0a030;"></div><span data-tr="logKayitlari 72 B" data-en="logKayitlari 72 B">logKayitlari 72 B</span></div>
+    <div class="sli"><div class="sld" style="background:#3d1010;border:1px solid #f05050;"></div><span data-tr="komutTampon 200 B" data-en="komutTampon 200 B">komutTampon 200 B</span></div>
+    <div class="sli"><div class="sld" style="background:#1e1e26;border:1px solid #363648;"></div><span data-tr="Diğer ~80 B" data-en="Other ~80 B">Diğer ~80 B</span></div>
+    <div class="sli"><div class="sld" style="background:#070709;border:1px solid #1f1f28;"></div><span data-tr="Stack ~1173 B" data-en="Stack ~1173 B">Stack ~1173 B</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section fi" id="eeprom">
+  <div class="sec-eye" data-tr="Kalıcı depolama" data-en="Persistent storage">Kalıcı depolama</div>
+  <h2 data-tr="EEPROM haritası" data-en="EEPROM map">EEPROM haritası</h2>
+  <p class="lead" data-tr="1024 byte'lık EEPROM'un 698 byte'ı kullanılıyor. Her bölgenin adresi #define ile sabitlenmiş." data-en="698 of the 1024 EEPROM bytes are used. Every region's address is fixed at compile time via #define.">1024 byte'lık EEPROM'un 698 byte'ı kullanılıyor. Her bölgenin adresi #define ile sabitlenmiş.</p>
+  <div class="emap">
+    <div class="erow eh"><div data-tr="Adres" data-en="Address">Adres</div><div data-tr="Boyut" data-en="Size">Boyut</div><div data-tr="İçerik" data-en="Content">İçerik</div></div>
+    <div class="erow"><div class="ea">0x00</div><div class="es">1 B</div><div class="ed" data-tr="Magic byte — 0xAD (format tanımlayıcı imza)" data-en="Magic byte — 0xAD (format identifier signature)">Magic byte — 0xAD (format tanımlayıcı imza)</div></div>
+    <div class="erow"><div class="ea">0x01</div><div class="es">1 B</div><div class="ed" data-tr="Ayarlar — bit0: kalıcı depolama açık/kapalı" data-en="Settings — bit0: persistent storage on/off">Ayarlar — bit0: kalıcı depolama açık/kapalı</div></div>
+    <div class="erow"><div class="ea">0x02</div><div class="es">1 B</div><div class="ed" data-tr="Dosya sayısı" data-en="File count">Dosya sayısı</div></div>
+    <div class="erow"><div class="ea">0x03–0x4D</div><div class="es">75 B</div><div class="ed" data-tr="Dosya adları — 5 × 15 byte" data-en="File names — 5 × 15 bytes">Dosya adları — 5 × 15 byte</div></div>
+    <div class="erow"><div class="ea">0x4E–0x57</div><div class="es">10 B</div><div class="ed" data-tr="İçerik offsetleri — 5 × uint16" data-en="Content offsets — 5 × uint16">İçerik offsetleri — 5 × uint16</div></div>
+    <div class="erow"><div class="ea">0x58–0x61</div><div class="es">10 B</div><div class="ed" data-tr="İçerik uzunlukları — 5 × uint16" data-en="Content lengths — 5 × uint16">İçerik uzunlukları — 5 × uint16</div></div>
+    <div class="erow hi"><div class="ea">0x62–0x2B9</div><div class="es">600 B</div><div class="ed" data-tr="Dinamik içerik havuzu" data-en="Dynamic content pool">Dinamik içerik havuzu</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section fi" id="commands">
+  <div class="sec-eye" data-tr="Komut arayüzü" data-en="Command interface">Komut arayüzü</div>
+  <h2 data-tr="15 komut, sıfır fare" data-en="15 commands, zero mouse">15 komut, sıfır fare</h2>
+  <p class="lead" data-tr="Seri port, 9600 baud. Komutlar büyük/küçük harf duyarsız." data-en="Serial port, 9600 baud. Commands are case-insensitive.">Seri port, 9600 baud. Komutlar büyük/küçük harf duyarsız.</p>
+  <div class="cmd-filter">
+    <button class="cfbtn on" onclick="filterCmd('all',this)" data-tr="Tümü" data-en="All">Tümü</button>
+    <button class="cfbtn" onclick="filterCmd('f',this)" data-tr="Dosya" data-en="File">Dosya</button>
+    <button class="cfbtn" onclick="filterCmd('s',this)" data-tr="Sistem" data-en="System">Sistem</button>
+    <button class="cfbtn" onclick="filterCmd('e',this)" data-tr="EEPROM" data-en="EEPROM">EEPROM</button>
+  </div>
+  <div class="cmd-grid">
+    <div class="cmd" data-cat="f"><div class="ctag f">FILE</div><div><div class="cname">OLUSTUR</div><div class="cdesc" data-tr="Yeni dosya oluşturur" data-en="Creates a new file">Yeni dosya oluşturur</div></div></div>
+    <div class="cmd" data-cat="f"><div class="ctag f">FILE</div><div><div class="cname">SIL</div><div class="cdesc" data-tr="Dosyayı siler, havuzu sıkıştırır" data-en="Deletes file, compacts pool">Dosyayı siler, havuzu sıkıştırır</div></div></div>
+    <div class="cmd" data-cat="f"><div class="ctag f">FILE</div><div><div class="cname">DUZENLE</div><div class="cdesc" data-tr="Dosya içeriğini günceller" data-en="Updates file content">Dosya içeriğini günceller</div></div></div>
+    <div class="cmd" data-cat="f"><div class="ctag f">FILE</div><div><div class="cname">GORUNTULE</div><div class="cdesc" data-tr="LCD'de kayan yazı ile gösterir" data-en="Shows content scrolling on LCD">LCD'de kayan yazı ile gösterir</div></div></div>
+    <div class="cmd" data-cat="f"><div class="ctag f">FILE</div><div><div class="cname">LISTE</div><div class="cdesc" data-tr="Tüm dosyaları ve boyutlarını listeler" data-en="Lists all files and their sizes">Tüm dosyaları ve boyutlarını listeler</div></div></div>
+    <div class="cmd" data-cat="f"><div class="ctag f">FILE</div><div><div class="cname">ARA</div><div class="cdesc" data-tr="İçeriklerde kelime arar" data-en="Searches word across file contents">İçeriklerde kelime arar</div></div></div>
+    <div class="cmd" data-cat="f"><div class="ctag f">FILE</div><div><div class="cname">BOYUT</div><div class="cdesc" data-tr="Dosyanın byte cinsinden boyutu" data-en="File size in bytes">Dosyanın byte cinsinden boyutu</div></div></div>
+    <div class="cmd" data-cat="f"><div class="ctag f">FILE</div><div><div class="cname">TEMIZLE</div><div class="cdesc" data-tr="Tüm dosyaları siler" data-en="Deletes all files">Tüm dosyaları siler</div></div></div>
+    <div class="cmd" data-cat="s"><div class="ctag s">SYS</div><div><div class="cname">SISTEM</div><div class="cdesc" data-tr="Dosya sayısı ve boş havuz alanı" data-en="File count and free pool space">Dosya sayısı ve boş havuz alanı</div></div></div>
+    <div class="cmd" data-cat="s"><div class="ctag s">SYS</div><div><div class="cname">DEBUG-MOD</div><div class="cdesc" data-tr="Debug modunu açar/kapatır" data-en="Toggles debug mode on/off">Debug modunu açar/kapatır</div></div></div>
+    <div class="cmd" data-cat="s"><div class="ctag s">SYS</div><div><div class="cname">LOG</div><div class="cdesc" data-tr="Son 3 işlemi gösterir" data-en="Shows last 3 operations">Son 3 işlemi gösterir</div></div></div>
+    <div class="cmd" data-cat="s"><div class="ctag s">SYS</div><div><div class="cname">YARDIM</div><div class="cdesc" data-tr="Tüm komutları listeler" data-en="Lists all commands">Tüm komutları listeler</div></div></div>
+    <div class="cmd" data-cat="e"><div class="ctag e">EE</div><div><div class="cname">AYARLAR</div><div class="cdesc" data-tr="-KaliciDosyaSaklama /on · /off" data-en="-KaliciDosyaSaklama /on · /off">-KaliciDosyaSaklama /on · /off</div></div></div>
+    <div class="cmd" data-cat="e"><div class="ctag e">EE</div><div><div class="cname">SIFIRLA</div><div class="cdesc" data-tr="Fabrika ayarı + EEPROM temizle" data-en="Factory reset + clear EEPROM">Fabrika ayarı + EEPROM temizle</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section fi" id="wiring">
+  <div class="sec-eye" data-tr="Donanım bağlantısı" data-en="Hardware wiring">Donanım bağlantısı</div>
+  <h2 data-tr="LCD pin bağlantıları" data-en="LCD pin connections">LCD pin bağlantıları</h2>
+  <p class="lead" data-tr="16×2 paralel LCD kullanılır. Ekstra modül gerekmez." data-en="16×2 parallel LCD is used. No extra modules required.">16×2 paralel LCD kullanılır. Ekstra modül gerekmez.</p>
+  <div class="pin-wrap">
+    <div class="prow ph"><div data-tr="Pin" data-en="Pin">Pin</div><div data-tr="Ad" data-en="Name">Ad</div><div data-tr="Arduino" data-en="Arduino">Arduino</div><div data-tr="Not" data-en="Note">Not</div></div>
+    <div class="prow"><div class="pn">1</div><div class="pname">VSS</div><div class="pconn">GND</div><div class="pnote" data-tr="Toprak" data-en="Ground">Toprak</div></div>
+    <div class="prow"><div class="pn">2</div><div class="pname">VDD</div><div class="pconn">5V</div><div class="pnote" data-tr="Güç" data-en="Power">Güç</div></div>
+    <div class="prow sp"><div class="pn">3</div><div class="pname">V0</div><div class="pconn w" data-tr="POT orta" data-en="POT wiper">POT orta</div><div class="pnote" data-tr="10kΩ pot. zorunlu" data-en="10kΩ pot. required">10kΩ pot. zorunlu</div></div>
+    <div class="prow"><div class="pn">4</div><div class="pname">RS</div><div class="pconn">Pin 7</div><div class="pnote"></div></div>
+    <div class="prow"><div class="pn">5</div><div class="pname">RW</div><div class="pconn">GND</div><div class="pnote" data-tr="Yazma modu" data-en="Write mode">Yazma modu</div></div>
+    <div class="prow"><div class="pn">6</div><div class="pname">EN</div><div class="pconn">Pin 6</div><div class="pnote"></div></div>
+    <div class="prow"><div class="pn">7–10</div><div class="pname">D0–D3</div><div class="pconn na">—</div><div class="pnote" data-tr="Bağlanmaz (4-bit mod)" data-en="Not connected (4-bit mode)">Bağlanmaz (4-bit mod)</div></div>
+    <div class="prow"><div class="pn">11</div><div class="pname">D4</div><div class="pconn">Pin 5</div><div class="pnote"></div></div>
+    <div class="prow"><div class="pn">12</div><div class="pname">D5</div><div class="pconn">Pin 4</div><div class="pnote"></div></div>
+    <div class="prow"><div class="pn">13</div><div class="pname">D6</div><div class="pconn">Pin 3</div><div class="pnote"></div></div>
+    <div class="prow"><div class="pn">14</div><div class="pname">D7</div><div class="pconn">Pin 2</div><div class="pnote"></div></div>
+    <div class="prow"><div class="pn">15</div><div class="pname">LED+</div><div class="pconn">5V</div><div class="pnote" data-tr="220Ω direnç üzerinden" data-en="Via 220Ω resistor">220Ω direnç üzerinden</div></div>
+    <div class="prow"><div class="pn">16</div><div class="pname">LED−</div><div class="pconn">GND</div><div class="pnote" data-tr="Arka ışık toprak" data-en="Backlight ground">Arka ışık toprak</div></div>
+  </div>
+  <div class="alert alert-w">
+    <strong data-tr="Potansiyometre zorunludur" data-en="Potentiometer is required">Potansiyometre zorunludur</strong>
+    <p data-tr="Bu LCD kontrast voltajını dışarıdan almak zorundadır. Potansiyometre bağlanmazsa ekran tamamen beyaz veya boş görünür. Sorun varsa kodu değil bağlantıyı kontrol edin." data-en="This LCD must receive its contrast voltage externally. Without the potentiometer the screen appears completely white or blank. If this happens, check the wiring, not the code.">Bu LCD kontrast voltajını dışarıdan almak zorundadır. Potansiyometre bağlanmazsa ekran tamamen beyaz veya boş görünür. Sorun varsa kodu değil bağlantıyı kontrol edin.</p>
+  </div>
+  <div class="alert alert-r">
+    <strong data-tr="220Ω direnci atlamayın" data-en="Do not skip the 220Ω resistor">220Ω direnci atlamayın</strong>
+    <p data-tr="Arka ışık LED'ine dirençsiz 5V bağlamak LED'i kalıcı olarak yakar. LCD'nin arkasında üretici tarafından eklenmiş bir SMD direnç varsa dışarıdan eklemeye gerek yoktur." data-en="Connecting 5V directly to the backlight LED without a resistor will permanently burn it. If the manufacturer has already soldered an SMD resistor on the back of the LCD, no external resistor is needed.">Arka ışık LED'ine dirençsiz 5V bağlamak LED'i kalıcı olarak yakar. LCD'nin arkasında üretici tarafından eklenmiş bir SMD direnç varsa dışarıdan eklemeye gerek yoktur.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="dl-section fi" id="download">
+  <div class="dl-card">
+    <div class="sec-eye" style="justify-content:center;" data-tr="Kaynak kod" data-en="Source code">Kaynak kod</div>
+    <div class="dl-title" data-tr="SoftArchX OS 2.0" data-en="SoftArchX OS 2.0">SoftArchX OS 2.0</div>
+    <p class="dl-sub" data-tr="Arduino UNO için doğrudan yüklenebilir .bin dosyası." data-en="Directly installable .bin file for Arduino UNO.">Arduino UNO için doğrudan yüklenebilir .bin dosyası.</p>
+    <a href="https://github.com/SoftArchX/SoftArchX_OS/releases/download/SoftArchX_OS/SoftArchX_OS_2.0.ino.with_bootloader.bin" class="btn-primary" style="display:inline-flex;" id="downloadLink">
+    <svg class="btn-icon" viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-tr="SoftArchX_OS_2.0.ino.with_bootloader.bin İndir" data-en="Download SoftArchX_OS_2.0.ino.with_bootloader.bin">SoftArchX_OS_2.0.ino.with_bootloader.bin İndir</span>
+    </a>
+    <div style="margin-top: 1.5rem;">
+      <a href="https://github.com/SoftArchX/SoftArchX_OS" target="_blank" style="color: var(--muted); font-size: 12px; font-family: var(--mono); text-decoration: none; border-bottom: 1px solid var(--border3); padding-bottom: 2px;">
+        <span data-tr="GitHub Deposu & Tüm Versiyonlar" data-en="GitHub Repository & All Versions">GitHub Deposu & Tüm Versiyonlar</span> ↗
+      </a>
+    </div>
+    <div class="dl-meta">
+      <span class="dl-meta-item" data-tr="Arduino Uno uyumlu" data-en="Arduino Uno compatible">Arduino Uno uyumlu</span>
+      <span class="dl-meta-dot"></span>
+      <span class="dl-meta-item" data-tr="~620 satır" data-en="~620 lines">~620 satır</span>
+      <span class="dl-meta-dot"></span>
+      <span class="dl-meta-item" data-tr="EEPROM + LCD + Serial" data-en="EEPROM + LCD + Serial">EEPROM + LCD + Serial</span>
+      <span class="dl-meta-dot"></span>
+      <span class="dl-meta-item" data-tr="v2.0 — Magic byte 0xAD" data-en="v2.0 — Magic byte 0xAD">v2.0 — Magic byte 0xAD</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">SoftArchX OS 2.0</div>
+</footer>
+
+<script>
+var lang='tr';
+function toggleLang(){
+  lang=lang==='tr'?'en':'tr';
+  document.getElementById('langBtn').textContent=lang==='tr'?'EN':'TR';
+  document.querySelectorAll('[data-tr]').forEach(function(el){
+    var val=el.getAttribute('data-'+lang);
+    if(!val)return;
+    if(el.tagName==='INPUT'||el.tagName==='BUTTON'){el.textContent=val;}
+    else{el.innerHTML=val;}
+  });
+}
+function filterCmd(cat,btn){
+  document.querySelectorAll('.cfbtn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  document.querySelectorAll('.cmd').forEach(function(c){
+    c.classList.toggle('hide',cat!=='all'&&c.getAttribute('data-cat')!==cat);
+  });
+}
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');}});
+},{threshold:0.1});
+document.querySelectorAll('.fi').forEach(function(el){obs.observe(el);});
+</script>
+</body>
+</html>
