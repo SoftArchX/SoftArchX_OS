@@ -12,7 +12,7 @@ SoftArchX OS, bir Arduino Uno üzerinde çalışan, seri port üzerinden komut a
 
 Arduino, USB üzerinden bilgisayara bağlıdır. Arduino IDE'nin Seri Monitörü aracılığıyla komut yazılır. Arduino bu komutu okur, ilgili işlemi yapar ve sonucu hem LCD ekranda hem de (debug modu açıksa) Seri Monitörde gösterir.
 
-Dosya içerikleri RAM'de ortak bir havuzda tutulur. Her dosya bu havuzdan ihtiyacı kadar yer alır; sabit blok sistemi yoktur. Bu sayede bir dosya çok kısa, diğeri çok uzun olabilir — toplam 600 byte'lık alan tüm dosyalar arasında dinamik olarak paylaşılır.
+Dosya içerikleri EEPROM/RAM'de ortak bir havuzda tutulur. Her dosya bu havuzdan ihtiyacı kadar yer alır; sabit blok sistemi yoktur. Bu sayede bir dosya çok kısa, diğeri çok uzun olabilir — toplam 600 byte'lık alan tüm dosyalar arasında dinamik olarak paylaşılır.
 
 ### Komutlar
 
@@ -95,7 +95,7 @@ SoftArchX OS is a minimal operating system experience running on an Arduino Uno.
 
 The Arduino is connected to a computer via USB. Commands are typed through the Arduino IDE's Serial Monitor. The Arduino reads the command, performs the relevant operation, and displays the result on the LCD — and optionally on the Serial Monitor when debug mode is enabled.
 
-File contents are stored in a shared pool in RAM. Each file takes only as much space as it needs — there are no fixed-size blocks. This means one file can be very short while another is long; the total 600-byte pool is dynamically shared among all files.
+File contents are stored in a shared pool in EEPROM/RAM. Each file takes only as much space as it needs — there are no fixed-size blocks. This means one file can be very short while another is long; the total 600-byte pool is dynamically shared among all files.
 
 ### Commands
 
